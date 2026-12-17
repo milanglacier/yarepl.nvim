@@ -380,7 +380,9 @@ local function highlight_range(motion_type)
     }
     local regtype = type_map[motion_type] or 'v'
 
-    vim.highlight.on_yank {
+    -- `vim.highlight.on_yank` was renamed to `vim.hl.hl_op` in Neovim 0.13.
+    local hl_op = (vim.hl and vim.hl.hl_op) or vim.highlight.on_yank
+    hl_op {
         higroup = highlight_config.hl_group,
         timeout = highlight_config.timeout,
         event = {
