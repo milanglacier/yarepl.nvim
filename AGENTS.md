@@ -12,6 +12,8 @@
 
 There is no build step; this is a Lua-based Neovim plugin.
 
+- `make format`: format `lua/` with StyLua (`make format-check` only checks).
+- `make typecheck`: run `lua-language-server --check` against the Neovim runtime.
 - Manual validation: open Neovim and `:Lazy load yarepl.nvim` or `:source` your config to test behavior.
 
 ## Coding Style & Naming Conventions

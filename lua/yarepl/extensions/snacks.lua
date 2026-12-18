@@ -4,6 +4,7 @@ local function get_buf_name_without_dir(bufnr)
     return vim.fn.fnamemodify(vim.api.nvim_buf_get_name(bufnr), ':t')
 end
 
+---@diagnostic disable-next-line: undefined-doc-name
 ---@param opts snacks.picker.Config?
 M.repl_show = function(opts)
     local has_snacks, snacks = pcall(require, 'snacks.picker')
@@ -14,6 +15,7 @@ M.repl_show = function(opts)
 
     local repls = require('yarepl')._repls
 
+    ---@diagnostic disable-next-line: undefined-doc-name
     ---@type snacks.picker.Config
     local source = {
         finder = function()
