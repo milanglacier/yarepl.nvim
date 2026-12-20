@@ -32,6 +32,7 @@
   - [codex](#codex)
   - [opencode](#opencode)
   - [pi](#pi)
+  - [Rovo CLI](#rovo-cli)
   - [code-cell](#code-cell)
   - [fzf-lua](#fzf-lua)
   - [telescope](#telescope)
@@ -86,7 +87,7 @@ effortlessly interact with multiple CLI Apps through various paradigms:
 - Attach a buffer to a dedicated CLI Apps
 
 The plugin features integration with `aider.chat`, `OpenAI Codex CLI`,
-`OpenCode`, and `pi`, and provides convenient code cell text object
+`OpenCode`, `pi`, and Rovo CLI, and provides convenient code cell text object
 definitions. Choose
 your preferred
 fuzzy finder among `telescope`, `fzf-lua`, or `Snacks.picker` to preview active
@@ -1160,6 +1161,15 @@ This module enhances AI-assisted coding capabilities through
 [pi](https://pi.dev) integration. Its extension-specific `<Plug>`
 maps follow the same lowercase naming pattern, for example
 `<Plug>(yarepl-pi-exec)`.
+
+## Rovo CLI
+
+The optional [Rovo CLI extension](extensions/README.md#rovo-cli) starts
+`rovo` and completes `/sessions` and `/exit` in `:Yarepl rovo exec`.
+
+Run `nvim --headless -u NONE -i NONE -n -l tests/rovo.lua` from the repository
+root to check the extension with Lua assertions and simulated REPL delivery.
+The test requires no Rovo installation.
 
 ## code-cell
 

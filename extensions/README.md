@@ -31,6 +31,7 @@
   - [Usage](#usage-3)
     - [Example keybinding Setup](#example-keybinding-setup-3)
   - [Customization](#customization-3)
+- [Rovo CLI](#rovo-cli)
 - [Code Cell](#code-cell)
   - [Overview](#overview-4)
   - [Features](#features-4)
@@ -619,6 +620,34 @@ require('yarepl.extensions.pi').setup {
       wincmd = require('yarepl.extensions.pi').config.wincmd,
 }
 ```
+
+# Rovo CLI
+
+Install [Rovo CLI](https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta)
+and run `rovo` in a terminal to sign in if prompted. Add the `rovo` meta
+to your setup.
+
+```lua
+require('yarepl').setup {
+    metas = {
+        rovo = require('yarepl.extensions.rovo').create_rovo_meta(),
+    },
+}
+```
+
+- Start an interactive session with `:Yarepl start rovo` in your project.
+- Use `:Yarepl rovo exec Explain this function` to send a prompt. The
+  `<Plug>(yarepl-rovo-exec)` mapping opens the same command line. Both use
+  the attached Rovo REPL or, if none is attached, the first Rovo REPL.
+  A count such as `:2Yarepl rovo exec /sessions` targets the Rovo REPL
+  nearest to that global REPL id.
+- Type `:Yarepl rovo exec /` and press Tab to complete `/sessions` or `/exit`.
+- Use `:Yarepl rovo set_args --restore` to choose a saved session on subsequent
+  launches. Run `:Yarepl rovo set_args` with no arguments to reset.
+
+The default command is `rovo` with no arguments. To customize it, call
+`require('yarepl.extensions.rovo').setup { rovo_cmd = '/path/to/rovo', rovo_args = {} }`
+before registering the meta. Keep the command interactive.
 
 # Code Cell
 
