@@ -6,7 +6,7 @@ VIMRUNTIME ?= $(shell $(NVIM) --headless -u NONE -i NONE -n -c "lua io.write(vim
 .PHONY: format format-check typecheck
 
 typecheck:
-	VIMRUNTIME="$(VIMRUNTIME)" $(LUA_LS) --check . --checklevel=Warning
+	VIMRUNTIME="$(VIMRUNTIME)" $(LUA_LS) --check . --configpath=scripts/luarc.json --checklevel=Warning
 
 format:
 	$(STYLUA) lua/
