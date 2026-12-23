@@ -25,7 +25,9 @@ There is no build step; this is a Lua-based Neovim plugin.
 
 ## Testing Guidelines
 
-- No automated test suite is currently present.
+- Run the Rovo extension test from the repository root with
+  `nvim --headless -u NONE -i NONE -n -l tests/rovo.lua`. It uses Lua assertions
+  and a stand-in for REPL delivery. No Rovo installation is required.
 - If you add tests, document the framework and commands in this file and the README.
 
 ## Commit & Pull Request Guidelines
